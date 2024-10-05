@@ -32,6 +32,20 @@ And here's what I see —- what I expect is for this component it render “hell
 The reason it doesn't work is that the component is missing the tools to participate in the dynamic routing system.  The code should look like this:
 
 ```
+(ns com.example.ui.video-player
+  (:require
+    [com.example.ui.util.viewers :as viewers]
+    [com.example.impl.vimeo :as impl-vimeo]
+    #?(:clj  [com.fulcrologic.fulcro.dom-server :as dom :refer [div label input]]
+       :cljs [com.fulcrologic.fulcro.dom :as dom :refer [div label input]])
+   [com.fulcrologic.fulcro.algorithms.merge :as merge]
+   [com.fulcrologic.fulcro.components :as comp :refer [defsc]]
+   [com.fulcrologic.fulcro.mutations :as m]
+   #?(:cljs [com.fulcrologic.fulcro.dom :as dom :refer [div p button iframe]])
+   [com.fulcrologic.fulcro.routing.dynamic-routing :as dr]
+   #?(:cljs [goog.events :as events])
+   [taoensso.timbre :as log]))
+
 (defsc VideoPlayerMinimum [this {:video/keys [id] :as props}]
   {:query [:video/id]
    :ident (fn [] [:component/id ::VideoPlayerMinimum])
